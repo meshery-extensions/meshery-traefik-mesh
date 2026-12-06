@@ -103,7 +103,7 @@ func New(provider string) (h config.Handler, err error) {
 
 // NewKubeconfigBuilder returns a config handler based on the provider
 //
-// Valid prividers are "viper" and "in-mem"
+// Valid providers are "viper" and "in-mem"
 func NewKubeconfigBuilder(provider string) (config.Handler, error) {
 	opts := configprovider.Options{
 		FilePath: configRootPath,

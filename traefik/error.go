@@ -98,7 +98,7 @@ var (
 
 	// ErrGetLatestReleaseCode represents the error which is
 	// generated when the latest stable version could not
-	// be fetched during runtime component registeration
+	// be fetched during runtime component registration
 	ErrGetLatestReleaseCode = "1020"
 )
 
