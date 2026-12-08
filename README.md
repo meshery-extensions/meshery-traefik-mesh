@@ -6,7 +6,7 @@
 
 # Meshery Adapter for Traefik Mesh
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/meshery/meshery.svg)](https://hub.docker.com/r/meshery/meshery-maesh)
+[![Docker Pulls](https://img.shields.io/docker/pulls/meshery/meshery-traefik-mesh.svg)](https://hub.docker.com/r/meshery/meshery-traefik-mesh)
 [![Go Report Card](https://goreportcard.com/badge/github.com/meshery/meshery-traefik-mesh)](https://goreportcard.com/report/github.com/meshery/meshery-traefik-mesh)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/meshery/meshery-traefik-mesh/release-drafter.yml)](https://github.com/meshery/meshery-traefik-mesh/actions)
 [![GitHub](https://img.shields.io/github/license/meshery/meshery-traefik-mesh.svg)](LICENSE)
