@@ -148,7 +148,7 @@ func (mesh *Mesh) ApplyOperation(ctx context.Context, opReq adapter.OperationReq
 			hh.StreamInfo(ee)
 		}(mesh, e)
 	case common.SmiConformanceOperation:
-		go func(hh *Mesh, ee *meshes.EventsResponse) {
+		go func(hh *Mesh, ee *meshes.EventsResponse) { //nolint:gosec // G118: the test must outlive the request that started it
 			name := operations[opReq.OperationName].Description
 			_, err := hh.RunSMITest(adapter.SMITestOptions{
 				Ctx:         context.TODO(),
