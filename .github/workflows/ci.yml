@@ -78,10 +78,10 @@ jobs:
         uses: actions/setup-go@v3
         with:
           go-version-file: go.mod
-      - uses: dominikh/staticcheck-action@v1.2.0
+      - uses: dominikh/staticcheck-action@v1.4.1
         with:
           install-go: false
-          version: "2022.1"
+          version: "2026.2.2"
   vet:
     name: Vet
     runs-on: ubuntu-latest
