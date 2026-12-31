@@ -57,6 +57,10 @@ var (
 	// when an invalid operation is requested
 	ErrOpInvalidCode = "1042"
 
+	// ErrFetchTraefikVersionsCode represents the error which is generated
+	// when no Traefik Mesh version is known
+	ErrFetchTraefikVersionsCode = "1043"
+
 	// ErrOpInvalid is an error when an invalid operation is requested
 	ErrOpInvalid = errors.New(ErrOpInvalidCode, errors.Alert, []string{"Invalid operation"}, []string{}, []string{}, []string{})
 
@@ -180,4 +184,14 @@ func ErrProcessOAM(err error) error {
 // ErrGetLatestRelease is the error for get latest versions
 func ErrGetLatestRelease(err error) error {
 	return errors.New(ErrGetLatestReleaseCode, errors.Alert, []string{"Could not get latest version"}, []string{err.Error()}, []string{"Latest version could not be found at the specified url"}, []string{})
+}
+
+// ErrFetchTraefikVersions is the error when the list of Traefik Mesh
+// versions is empty or holds only blank entries
+func ErrFetchTraefikVersions() error {
+	return errors.New(ErrFetchTraefikVersionsCode, errors.Alert,
+		[]string{"No Traefik Mesh version is available"},
+		[]string{"The adapter did not find a Traefik Mesh release on GitHub when it started"},
+		[]string{"api.github.com was not reachable or its rate limit was hit"},
+		[]string{"Check that the adapter can reach api.github.com, then restart it"})
 }

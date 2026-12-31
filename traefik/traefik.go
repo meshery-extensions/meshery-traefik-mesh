@@ -4,6 +4,7 @@ package traefik
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/layer5io/meshery-adapter-library/adapter"
 	"github.com/layer5io/meshery-adapter-library/common"
@@ -111,8 +112,14 @@ func (mesh *Mesh) ApplyOperation(ctx context.Context, opReq adapter.OperationReq
 	switch opReq.OperationName {
 	case internalconfig.TraefikMeshOperation:
 		go func(hh *Mesh, ee *meshes.EventsResponse) {
-			version := string(operations[opReq.OperationName].Versions[0])
-			stat, err := hh.installTraefikMesh(opReq.IsDeleteOperation, version, opReq.Namespace, kubeconfigs)
+			stat := status.Installing
+			if opReq.IsDeleteOperation {
+				stat = status.Removing
+			}
+			version, err := traefikVersion(operations)
+			if err == nil {
+				stat, err = hh.installTraefikMesh(opReq.IsDeleteOperation, version, opReq.Namespace, kubeconfigs)
+			}
 			if err != nil {
 				summary := fmt.Sprintf("Error while %s Traefik service mesh", stat)
 				hh.streamErr(summary, ee, err)
@@ -173,6 +180,21 @@ func (mesh *Mesh) ApplyOperation(ctx context.Context, opReq adapter.OperationReq
 	}
 
 	return nil
+}
+
+// traefikVersion returns the Traefik Mesh version to install or remove.
+// The version list is built from GitHub releases at startup, so it is empty
+// or holds only blank entries when GitHub was not reachable then.
+func traefikVersion(operations adapter.Operations) (string, error) {
+	op := operations[internalconfig.TraefikMeshOperation]
+	if op != nil {
+		for _, version := range op.Versions {
+			if strings.TrimSpace(string(version)) != "" {
+				return string(version), nil
+			}
+		}
+	}
+	return "", ErrFetchTraefikVersions()
 }
 
 // ProcessOAM will handles the grpc invocation for handling OAM objects
